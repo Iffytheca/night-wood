@@ -247,8 +247,8 @@ function start() {
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y
     drag.x = e.clientX; drag.y = e.clientY
     drag.moved += Math.abs(dx) + Math.abs(dy)
-    yaw += dx * 0.005
-    pitch = Math.max(-0.9, Math.min(0.7, pitch + dy * 0.004))
+    yaw -= dx * 0.005
+    pitch = Math.max(-0.9, Math.min(0.7, pitch - dy * 0.004))
   })
   listen(renderer.domElement, 'pointerup', (e) => {
     if (!drag || e.pointerId !== drag.id) return
