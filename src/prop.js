@@ -109,7 +109,7 @@ function start() {
     <div style="position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#fff9;pointer-events:none"></div>
     <div data-msg role="status" style="position:absolute;left:12px;right:12px;bottom:92px;text-align:center;text-shadow:0 2px 4px #000;pointer-events:none"></div>
     <button data-walk style="${btn};position:absolute;left:16px;bottom:20px;padding:18px 26px">Walk</button>
-    <div style="position:absolute;right:16px;bottom:24px;font-weight:400;opacity:.75;pointer-events:none;text-align:right">Drag to look · tap a prop to catch it</div>
+    <div style="position:absolute;right:16px;bottom:24px;max-width:calc(100% - 150px);font-weight:400;opacity:.75;pointer-events:none;text-align:right">Drag to look · tap a prop to catch it</div>
     <div data-end hidden style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);${card};text-align:center;padding:24px 32px">
       <h2 data-result style="margin:0 0 16px;font-size:24px"></h2>
       <button data-again style="${btn}">Play again</button> <button data-menu style="${btn}">Back to menu</button></div>`
