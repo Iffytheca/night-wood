@@ -11,7 +11,7 @@ window.__nwHide = function (scene, blockers, groundAt, Mesh, Box, items) {
   // Somewhere with no tree, item or other spot in the way.
   function place(room) {
     for (let n = 0; n < 600; n++) {
-      const x = -34 + Math.random() * 68, z = -34 + Math.random() * 66
+      const x = -54 + Math.random() * 108, z = -34 + Math.random() * 92
       if (Math.hypot(x, z) < 8) continue
       if (blockers.some((b) => Math.hypot(b.x - x, b.z - z) < b.r + room)) continue
       if (keepClear.some((p) => Math.hypot(p.x - x, p.z - z) < room + 1)) continue
@@ -60,7 +60,7 @@ window.__nwHide = function (scene, blockers, groundAt, Mesh, Box, items) {
     }
     spots.push({ x, z, r: kind === 'log' ? 1.2 : 1.05 })
   }
-  for (const kind of ['shed', 'shed', 'log', 'log', 'log']) {
+  for (const kind of ['shed', 'shed', 'shed', 'log', 'log', 'log', 'log', 'log']) {
     const at = place(kind === 'shed' ? 3 : 2.4)
     if (at) build(kind, ...at)
   }

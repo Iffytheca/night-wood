@@ -91,3 +91,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+
+SOUND RECORDINGS
+- "Chicago, USA EAS Alarm" by JeremayJimenez, Pixabay (Pixabay Content License).
+- Radio tune played with piano recordings from Salamander Grand Piano by Alexander Holm,
+  CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), via github.com/Tonejs/audio.
+  Changed: trimmed, mixed into a tune, filtered.
+- From the ESC-50 collection (github.com/karolpiczak/ESC-50), all CC0 Freesound clips:
+  klangfabrik (117504), Everard (17808), kyles (51805), aroth4 (133889), Adam_N (166125),
+  caculo (164243), JarredGibb (219044), toiletrolltube (179496), ibirdfilm (128160).
+- Kenney RPG sound pack (CC0), opengameart.org/content/50-rpg-sound-effects.
+- "female scream 1" by AuraVoice (CC0), opengameart.org/content/female-scream-1.
+- "squeak toy sounds" (CC0), opengameart.org/content/squeak-toy-sounds.
