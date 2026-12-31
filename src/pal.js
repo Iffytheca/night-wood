@@ -86,6 +86,10 @@ window.__nwPal = function (scene, blockers, groundAt, Mesh, Box, items, monsters
       }
       if (time > saidUntil) pal.tip = ''
 
+      for (const b of blockers) { // it walks around trees and walls too
+        const dx = x - b.x, dz = z - b.z, d = Math.hypot(dx, dz), min = b.r + 0.25
+        if (d < min && d > 0.001) { x = b.x + (dx / d) * min; z = b.z + (dz / d) * min }
+      }
       const y = groundAt(x, z) + (moving ? Math.abs(Math.sin(time * 14)) * 0.08 : 0)
       const cos = Math.cos(face), sin = Math.sin(face)
       for (const p of parts) {

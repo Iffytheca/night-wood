@@ -6,6 +6,7 @@ window.__nwHide = function (scene, blockers, groundAt, Mesh, Box, items) {
   const mats = {}
   const mat = (c) => mats[c] || (mats[c] = new Mat({ color: c, flatShading: true }))
   const spots = []
+  const walls = [] // what the monsters have to walk around
   const keepClear = items.map((i) => i.body.position)
   // Somewhere with no tree, item or other spot in the way.
   function place(room) {
@@ -38,6 +39,11 @@ window.__nwHide = function (scene, blockers, groundAt, Mesh, Box, items) {
         add(0.66, 0.2, 3, i % 2 ? 0x6d4a31 : 0x5c3f2a, Math.sin(a) * 1.1, 0.5 + Math.cos(a) * 1.1, 0, -a)
       }
       for (const end of [-1.52, 1.52]) add(0.7, 0.24, 0.1, 0xc79a6b, 0, 1.6, end)
+      // The sides are solid for you; monsters go around the whole log.
+      for (let t = -1.3; t <= 1.31; t += 0.325) {
+        for (const lx of [-1.15, 1.15]) blockers.push({ x: x + lx * cos + t * sin, z: z - lx * sin + t * cos, r: 0.34 })
+      }
+      for (const t of [-0.9, 0, 0.9]) walls.push({ x: x + t * sin, z: z + t * cos, r: 1 })
     } else {
       for (const s of [-1.3, 1.3]) add(0.2, 2.1, 2.6, 0x5a4636, s, 1.05, 0)
       add(2.8, 2.1, 0.2, 0x4e3c2e, 0, 1.05, -1.3)
@@ -45,7 +51,11 @@ window.__nwHide = function (scene, blockers, groundAt, Mesh, Box, items) {
       // Walls are solid; the front stays open.
       for (let t = -1.3; t <= 1.31; t += 0.52) {
         for (const [lx, lz] of [[-1.3, t], [1.3, t], [t, -1.3]])
-          blockers.push({ x: x + lx * cos + lz * sin, z: z - lx * sin + lz * cos, r: 0.32 })
+        {
+          const wall = { x: x + lx * cos + lz * sin, z: z - lx * sin + lz * cos, r: 0.42 }
+          blockers.push(wall)
+          walls.push(wall)
+        }
       }
     }
     spots.push({ x, z, r: kind === 'log' ? 1.2 : 1.05 })
@@ -57,6 +67,7 @@ window.__nwHide = function (scene, blockers, groundAt, Mesh, Box, items) {
   return {
     on: false,
     spots,
+    walls,
     inside: (p) => spots.some((s) => Math.hypot(p.x - s.x, p.z - s.z) < s.r),
     // While you are hidden they walk past the spot, not through it.
     keepOut(pos, you) {
